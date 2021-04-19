@@ -6,3 +6,5 @@ Multithreading is used in two contexts - our custom job system, and in multiple 
 Test t = new Test();
 
 ```
+
+[Return](https://github.com/azgame/Odeum/wiki)
