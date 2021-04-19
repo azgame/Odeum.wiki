@@ -1,3 +1,5 @@
+Custom navigation meshes can be created for single-layer, flat scenes with predetermined obstacles. Navigation meshes are created using a multistep process, starting with creating a binary grid from the received scene data, then by using a marching squares algorithm to generate contour lines, reducing those contour lines via the Ramer-Douglas-Peucker point reduction algorithm, using an open source API for Delauney triangulation, culling obscured triangles, generating navigation data for pathfinding, and finally generating a mesh for the navigation mesh.
+
 ```c++
 
 Test t = new Test();
