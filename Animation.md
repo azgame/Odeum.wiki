@@ -1,4 +1,4 @@
-Using the AssImp library to load in bone data as well as the other model data to create animations. Stores 
+Using the AssImp library to load in bone data on top of the other model information. Each bone is stored and contains a transform and all of its children bones. The loaded animation cycles through each bone and modifies the bone's transform in order to create a pose for the model. This happens each frame which creates a very smooth looking animation that is loaded in from a file (i.e. .dae).
 
 ```c++
 
