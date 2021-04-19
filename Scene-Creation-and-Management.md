@@ -6,3 +6,5 @@ Scenes can be implemented from the abstract Scene interface, allowing for them t
 Test t = new Test();
 
 ```
+
+[Return](https://github.com/azgame/Odeum/wiki)
