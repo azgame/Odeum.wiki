@@ -5,3 +5,5 @@ Support for dynamic window sizing during application run-time, which dynamically
 Test t = new Test();
 
 ```
+
+[Return](https://github.com/azgame/Odeum/wiki)
