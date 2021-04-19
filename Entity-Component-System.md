@@ -6,3 +6,5 @@ Allows for easy adding and removing of components from GameObjects. GameObjects 
 Test t = new Test();
 
 ```
+
+[Return](https://github.com/azgame/Odeum/wiki)
