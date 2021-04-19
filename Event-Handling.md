@@ -6,3 +6,5 @@ Support for events such as application events, window events, and input events. 
 Test t = new Test();
 
 ```
+
+[Return](https://github.com/azgame/Odeum/wiki)
