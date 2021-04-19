@@ -13,7 +13,7 @@ graphics.ClearDepth(DXGraphics::m_sceneDepthBuffer);
 
 [...]
 
-Model::Mesh& mesh = object->GetModel().GetMesh(i);
+Model::Mesh& mesh = object->GetModel().GetMesh(meshIndex);
 uint32_t vertexStride = object->GetModel().m_vertexStride;
 uint32_t indexCount = mesh.indexCount;
 uint32_t startIndex = mesh.indexOffset;
