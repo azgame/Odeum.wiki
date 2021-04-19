@@ -3,7 +3,18 @@ Multithreading is used in two contexts - our custom job system, and in multiple 
 
 ```c++
 
-Test t = new Test();
+JobSystem::Initialize();
+
+JobSystem::Execute([this] {InitializeGraphics(); });
+JobSystem::Execute([this] {InitializeEngine(); });
+	 
+if (!m_gameInterface->Initialize())
+{
+	Debug::Error("Could not initialize game scene", __FILENAME__, __LINE__);
+	return false;
+}
+
+JobSystem::WaitForCompletion();
 
 ```
 
