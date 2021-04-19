@@ -2,6 +2,23 @@ DirectX 12 renderer that abstracts rendering out of the game entirely through a 
 
 ```c++
 
+m_particleBuffer[0].Create("Particle Buffer", kMaxParticles, sizeof(ParticleSimulationData));
+m_particleBuffer[1].Create("Particle Buffer", kMaxParticles, sizeof(ParticleSimulationData));
+
+__declspec(align(16)) UINT dispatchIndirectData[3] = { 0, 1, 1 };
+m_dispatchArgsBuffer.Create("Dispatch Args Buffer", 1, sizeof(D3D12_DISPATCH_ARGUMENTS), dispatchIndirectData);
+
+[...]
+
+m_colourPSO.SetRootSignature(m_rootSig);
+m_colourPSO.SetRasterizerState(DXGraphics::rasterDesc);
+m_colourPSO.SetBlendState(DXGraphics::alphaBlend);
+m_colourPSO.SetDepthStencilState(DXGraphics::depthReadWrite);
+m_colourPSO.SetInputLayout(_countof(verts), verts);
+m_colourPSO.SetPrimitiveTopologyType(D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE);
+
+[...]
+
 GraphicsContext& graphics = GraphicsContext::RequestContext(L"Scene Render");
 
 ParticleManager::Get().Update(graphics.GetComputeContext(), deltaTime);
