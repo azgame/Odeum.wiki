@@ -6,4 +6,4 @@ Test t = new Test();
 
 ```
 
-[Home](https://github.com/azgame/Odeum/wiki)
+[Return](https://github.com/azgame/Odeum/wiki)
