@@ -1,7 +1,7 @@
 # Welcome to the Odeum wiki
 
-1. [Engine]()
-    1. [Renderer]()
+1. Engine
+    1. [Renderer](https://github.com/azgame/Odeum/wiki/Renderer)
     1. [Object & Material Loader]()
     1. [HLSL Shaders]()
     1. [Compute Rendering]()
