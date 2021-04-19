@@ -7,7 +7,7 @@ AudioTestScene::AudioTestScene()
 {
 	go1 = new GameObject();
 	go1->AddComponent<Rigidbody>();
-	go1->GetComponent<Rigidbody>()->SetPosition(Vector4(-5.0f, 0.0f, 0.0f, 1.0f));
+	go1->GetComponent<Rigidbody>()->SetPosition(Vector4(-5.0f, 0.0f, 0.0f, 1.0f)); // will use position for 3D audio
 
 	//setup audiohandler
 	AudioHandler::GetInstance()->Initialize();
