@@ -2,7 +2,16 @@ Custom navigation meshes can be created for single-layer, flat scenes with prede
 
 ```c++
 
-Test t = new Test();
+std::vector<Collider2D> obstacles;
+
+[...] // convert objects into collider2Ds
+
+Plane groundPlane;
+groundPlane.min = Vector3(-20.0f, 0.0f, -20.0f);
+groundPlane.max = Vector3(20.0f, 0.0f, 20.0f);
+groundPlane.normal = Vector3(kYUnitVector);
+
+NavMeshManager::GenerateNavMesh(0.25f, groundPlane, obstacles); // cellsize, groundplane, obstacles list
 
 ```
 
