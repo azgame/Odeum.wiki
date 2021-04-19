@@ -11,6 +11,12 @@ void OnNotify(GameObject& GameObject, GameEvent& Event) override
 std::function<bool(GameEvent&)> Trigger;
 std::function<void(GameObject&, GameEvent&)> Effect;
 
+[...]
+
+RollAction* roll = new RollAction(playerObjects[0], Dice(6));
+roll->Execute();
+numMoves = dieRoll = roll->GetRoll();
+
 ```
 
 [Return](https://github.com/azgame/Odeum/wiki)
