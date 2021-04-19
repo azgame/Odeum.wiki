@@ -3,7 +3,16 @@ Support for events such as application events, window events, and input events. 
 
 ```c++
 
-Test t = new Test();
+EventDispatcher dispatcher(e);
+dispatcher.Dispatch<WindowCloseEvent>(BIND_EVENT_FN(OdeumEngine::Close));
+dispatcher.Dispatch<WindowResizeEvent>(BIND_EVENT_FN(OdeumEngine::Resize));
+
+for (auto system : m_systemStack)
+{
+	if (e.handled)
+		break;
+	system->HandleEvent(e);
+}
 
 ```
 
