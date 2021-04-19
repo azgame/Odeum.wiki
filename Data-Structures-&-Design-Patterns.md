@@ -1,6 +1,15 @@
 ```c++
 
-Test t = new Test();
+Proc() {}
+
+void OnNotify(GameObject& GameObject, GameEvent& Event) override
+{
+	if (Trigger(Event))
+		Effect(GameObject, Event);
+}
+
+std::function<bool(GameEvent&)> Trigger;
+std::function<void(GameObject&, GameEvent&)> Effect;
 
 ```
 
