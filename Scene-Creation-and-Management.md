@@ -10,7 +10,7 @@ if (m_currentSceneNum != OdeumEngine::Get().GetCurrentScene())
 
 m_currentScene->Update(deltaTime_);
 
-SceneGraph::Get()->LoadGraphicsObjects();
+SceneGraph::Get()->LoadGraphicsObjects(); // loads any objects currently requesting loading
 SceneObjects::Get()->UpdateObjects(deltaTime_);
 
 [...]
