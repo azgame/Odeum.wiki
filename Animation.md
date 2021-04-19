@@ -16,7 +16,6 @@ void RenderComponent::Update(float deltaTime)
 
 		if (isAnimation && totalTime > 1.0)
 		{
-			// maybe change this --------------------------------------------------------------- vv was m_gameObject->GetTransform()
 			Animator::GetPose(m_model.m_animations[i], m_model.m_skeletons[i], totalTime, m_poses[i], Matrix4(kIdentity), globalInverseTransform);
 		}
 	}
