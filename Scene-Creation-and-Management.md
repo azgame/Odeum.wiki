@@ -3,7 +3,27 @@ Scenes can be implemented from the abstract Scene interface, allowing for them t
 
 ```c++
 
-Test t = new Test();
+if (m_currentSceneNum != OdeumEngine::Get().GetCurrentScene())
+{
+	BuildScene();
+}
+
+m_currentScene->Update(deltaTime_);
+
+SceneGraph::Get()->LoadGraphicsObjects();
+SceneObjects::Get()->UpdateObjects(deltaTime_);
+
+[...]
+
+m_currentScene->Unload();
+SAFE_DELETE(m_currentScene);
+
+ASSERT(OdeumEngine::Get().GetCurrentScene() >= 0, "Current Scene index set to a negative number!");
+
+SceneObjects::Get()->UnloadCurrentScene();
+
+m_currentSceneNum = OdeumEngine::Get().GetCurrentScene();
+SceneObjects::Get()->SetCurrentScene(m_currentSceneNum);
 
 ```
 
