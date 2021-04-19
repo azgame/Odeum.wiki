@@ -2,7 +2,15 @@ Using the AssImp (Asset Importer) library, the engine can load models using a wi
 
 ```c++
 
-Test t = new Test();
+while (!sm_unloadedObjects.empty())
+{
+	auto go = sm_unloadedObjects.front(); sm_unloadedObjects.pop();
+
+	if (!go->GetModel().isLoaded)
+		go->GetModel().Load(go->IsAnimation());
+
+	sm_sceneGameObjects.push_back(go);
+}
 
 ```
 
